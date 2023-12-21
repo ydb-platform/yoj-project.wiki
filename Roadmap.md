@@ -1,9 +1,9 @@
-## SHOULD: Short-to-Medium-Term Plans for Expected Functionality
+# SHOULD: Short-to-Medium-Term Plans for Expected Functionality
 - Deploy version `1.0.0` to Maven Central using GitHub Actions. 1-2 weeks after initial commit
 - Regularly run `repository-ydb-v2` integration tests using GitHub Actions. 1-2 weeks after initial commit
 - Support Kotlin dataclasses in `StdReflector`. 2-4 weeks after initial commit
 - `JsonConverter` implementations for popular JSON libraries: Jackson, Google Gson/Square Moshi. 2-4 weeks after initial commit
-- Add JavaDoc to all public classes, document unstable APIs with Guava's `@Beta` annotation or something similar. Add an explicit versioning policy (recent SemVer?) + document the first library version it applies to. which 1-2 months after initial commit
+- Add JavaDoc to all public classes, document unstable APIs with Guava's `@Beta` annotation or something similar. Add an explicit versioning policy (recent SemVer?) + document the first library version it applies to. 1-2 months after initial commit
 - Change outdated and/or deprecated data binding defaults, while supporting older defaults for backwards compatibility. 1-2 months after initial commit
   - `String` <-> `UTF8` (because a YDB `STRING` is actually a *byte array*)
   - `Instant` <-> `TIMESTAMP`, `Duration` <-> `INTERVAL`.
