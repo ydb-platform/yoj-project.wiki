@@ -28,6 +28,7 @@
   - Move `CommonConverters`+`JsonConverter.{define,disable}JsonConverter` to use `SchemaRegistry`, maybe?
 - Overhaul magic ID field naming logic, and custom naming logic in general: `NamingStrategy` currently has a `void` which calls deprecated `JavaField.setName()` method to define column names. Maybe rewrite it to use builders or something like that :-). 3-6 months after initial commit
 - Fix data migration problem: older client reads newer version of the entity, changes it and saves it; but columns unknown to the older client are not set to `NULL` and remain as-is, potentially violating data invariants in the newer clients. Try to use `REPLACE` for this. 6-8 months after initial commit
+- Get rid of `repository-ydb-v1`. 6-12 months after initial commit
 
 # MAY: Nice to have. We might do this some day, but this is in no way guaranteed
 - Asynchronous and/or reactive API (YDB SDK uses `CompletableFuture`s underneath, so this is doable, just painful.) :-)
