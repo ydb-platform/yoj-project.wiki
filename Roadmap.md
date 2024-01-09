@@ -1,6 +1,6 @@
 # SHOULD: Short-to-Medium-Term Plans for Expected Functionality
 - :heavy_check_mark: ~~Deploy version `1.0.0` to Maven Central using GitHub Actions. 1-2 weeks after initial commit~~ => Done, 28 December 2023
-- :hourglass_flowing_sand: Regularly run `repository-ydb-v2` integration tests using GitHub Actions. 1-2 weeks after initial commit => #6
+- :hourglass_flowing_sand: Regularly run `repository-ydb-v2` integration tests using GitHub Actions. 1-2 weeks after initial commit => [#6](https://github.com/ydb-platform/yoj-project/issues/6)
 - Support Kotlin dataclasses in `StdReflector`. 2-4 weeks after initial commit
 - `JsonConverter` implementations for popular JSON libraries: Jackson, Google Gson/Square Moshi. 2-4 weeks after initial commit
 - Add JavaDoc to all public classes, document unstable APIs with Guava's `@Beta` annotation or something similar. Add an explicit versioning policy (recent SemVer?) + document the first library version it applies to. 1-2 months after initial commit
