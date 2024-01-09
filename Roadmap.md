@@ -15,6 +15,7 @@
 - Translate all code comments to English, and actualize them if needed. See e.g. `YdbValidator`. 1-2 months after initial commit
 - Deprecate `LegacyYdbSpliterator` and `ReadTableParams.useNewSpliterator()` for removal; then remove them permanently in a minor release. 1-2 months after initial commit
 - Actualize YOJ dependencies, use latest minor versions of everything. 1-2 months after initial commit
+  - Maybe add Dependabot to our repository?
   - Maybe use SLF4J 2.x?
 - Overhaul nullability annotations in YOJ. 3-4 months after initial commit
   - Ideally, we should have minimum annotations, assuming non-null parameters and return values by default, with nullable parameters and results being annotated with `@Nulable`. Want to use `@ParametersAreNonnullByDefault`, `@CheckForNull`, and sometimes `@Nullable` annotations.
