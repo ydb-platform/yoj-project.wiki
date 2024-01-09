@@ -1,6 +1,6 @@
 # SHOULD: Short-to-Medium-Term Plans for Expected Functionality
-- Deploy version `1.0.0` to Maven Central using GitHub Actions. 1-2 weeks after initial commit
-- Regularly run `repository-ydb-v2` integration tests using GitHub Actions. 1-2 weeks after initial commit
+- :heavy_check_mark: ~~Deploy version `1.0.0` to Maven Central using GitHub Actions. 1-2 weeks after initial commit~~ => Done, 28 December 2023
+- :hourglass_flowing_sand: Regularly run `repository-ydb-v2` integration tests using GitHub Actions. 1-2 weeks after initial commit => #6
 - Support Kotlin dataclasses in `StdReflector`. 2-4 weeks after initial commit
 - `JsonConverter` implementations for popular JSON libraries: Jackson, Google Gson/Square Moshi. 2-4 weeks after initial commit
 - Add JavaDoc to all public classes, document unstable APIs with Guava's `@Beta` annotation or something similar. Add an explicit versioning policy (recent SemVer?) + document the first library version it applies to. 1-2 months after initial commit
@@ -11,7 +11,7 @@
 - Stricter `ReflectType` for POJOs. Remove deprecated logic for all-args constructor detection which relies on e.g. `Class.getDeclaredFields()` being in a predictable order. 1-2 months after initial commit
 - Use common timestamp and interval (`Instant` and `Duration`) data binding logic in both `YdbRepository` and `InMemoryRepository`. Support qualifiers for these types in `InMemoryRepository`, for more precise tests. 1-2 months after initial commit
 - Support `GROUP BY` in `YqlStatementPart` and `query()` DSL (`TableQueryBuilder`). 1-2 months after initial commit
-- Add row-limit-aware upserts and selects (never causing `ResultTruncatedException`); the row limit must be configurable if YDB has no API to get the actual limit value. 1-2 months after initial commit
+- Add row-limit-aware upserts and selects (never causing `ResultTruncatedException`); the row limit must be configurable if YDB [still] has no API to get the actual limit value. 1-2 months after initial commit
 - Translate all code comments to English, and actualize them if needed. See e.g. `YdbValidator`. 1-2 months after initial commit
 - Deprecate `LegacyYdbSpliterator` and `ReadTableParams.useNewSpliterator()` for removal; then remove them permanently in a minor release. 1-2 months after initial commit
 - Actualize YOJ dependencies, use latest minor versions of everything. 1-2 months after initial commit
