@@ -31,7 +31,7 @@ git tag "v${YOJ_VERSION}"
 ```
 8. Push the tag and new commit to `main`:
 ```bash
-git push origin --all
+git push origin && git push origin --tags
 ```
 9. After creating the tag, the new version will be published to Sonatype Staging by an automatic build, e.g.:
 https://github.com/ydb-platform/yoj-project/actions/runs/7477939156
