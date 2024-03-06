@@ -1,53 +1,27 @@
-# Manual Release Process
+# Semi-Automatic Release Process
 
-In `main` branch:
-1. Determine the release version:
-```bash
-cd <project directory>
-export YOJ_VERSION=<Current project version with -SNAPSHOT suffix removed>
-```
-2. Update version to release for all modules but BOM:
-```bash
-mvn versions:set -DnewVersion=${YOJ_VERSION}
-```
-3. Update version to release for BOM module:
-```bash
-cd ./bom
-mvn versions:set -DnewVersion=${YOJ_VERSION}
-cd ..
-```
-4. Update version in `README.md` example (`<version>...</version>`)
-5. `git add` all changed files:
-```bash
-git add -A
-```
-6. Commit the release:
-```bash
-git commit -m "Release YOJ ${YOJ_VERSION}"
-```
-7. Tag the release:
-```bash
-git tag "v${YOJ_VERSION}"
-```
-8. Push the tag and new commit to `main`:
-```bash
-git push origin && git push origin --tags
-```
-9. After creating the tag, the new version will be published to Sonatype Staging by an automatic build, e.g.:
-https://github.com/ydb-platform/yoj-project/actions/runs/7477939156
-10. If the build is successful, ping @nvamelichev or @alex268. We will review the new release and allow it to be deployed to Maven Central.
-11. Update YOJ dependencies in your projects as soon as the new release appears in https://central.sonatype.com/search?q=tech.ydb.yoj
-12. Prepare for development of the next version:
-```bash
-export YOJ_VERSION=<release version with last component incremented by 1>-SNAPSHOT
-cd <project directory>
-mvn versions:set -DnewVersion=${YOJ_VERSION}
-cd ./bom
-mvn versions:set -DnewVersion=${YOJ_VERSION}
-cd ..
+1. Ensure you are in the repository root, on the `main` Git branch, and there are no pending changes:
+    ```bash
+    cd <project directory>
+    git status
+    git pull --rebase
+    ```
+2. Run the *Prepare Release* script:
+    ```bash
+    YOJ_VERSION=<release version> ./prepare-release.sh
+    ```
+    (If you have custom path to Maven 3.x, prepend `MVN=<path/to/maven>` to the command.)
 
-git add -A
+    The script will ensure that new version builds by running `mvn clean verify` after updating the version to `${YOJ_VERSION}` you specified.
 
-git commit -m "Prepare for development of YOJ ${YOJ_VERSION}"
-git push origin
-```
+3. If the script finishes successfully, it will create the `v<release version>` tag. [GitHub Actions](https://github.com/ydb-platform/yoj-project/actions) will start building release artifacts for the new tag. 
+Wait for "Release YOJ" GitHub action to finish successfully (this takes several **minutes**). 
+The new version will be published to [Sonatype Staging](https://s01.oss.sonatype.org/#welcome), which is accessible to @nvamelichev and @alex268.
+4. To deploy the new release to Maven Central and add it to the list of YOJ releases, ping @nvamelichev or @alex268.
+5. Check Maven Central (e.g. https://central.sonatype.com/artifact/tech.ydb.yoj/yoj-repository-ydb-v2/versions) for the new version to appear. This takes several **hours**.
+6. Run the *Prepare Snapshot* script to prepare for development of the next version:
+    ```bash
+    cd <project directory>
+    YOJ_VERSION=<release version with last component incremented by 1>-SNAPSHOT ./ ./prepare-release.sh
+    ```
+    (If you have custom path to Maven 3.x, prepend `MVN=<path/to/maven>` to the command.)
