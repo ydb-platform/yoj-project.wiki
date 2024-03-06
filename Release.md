@@ -22,6 +22,6 @@ The new version will be published to [Sonatype Staging](https://s01.oss.sonatype
 6. Run the *Prepare Snapshot* script to prepare for development of the next version:
     ```bash
     cd <project directory>
-    YOJ_VERSION=<release version with last component incremented by 1>-SNAPSHOT ./ ./prepare-release.sh
+    YOJ_VERSION=<release version with last component incremented by 1>-SNAPSHOT ./prepare-release.sh
     ```
     (If you have custom path to Maven 3.x, prepend `MVN=<path/to/maven>` to the command.)
