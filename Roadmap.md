@@ -22,7 +22,7 @@
 - Deprecate `Changeset` for removal, or, alternatively, move it to `unsafe().blindSetField()`. 3-4 months after initial commit
 - Deprecate and remove `static` configuration. Move such configuration to type and field annotations, or `SchemaRegistry` if that is not possible. This will allow to have multiple differently configured ORM instances inside a single JVM, for much easier component and integration testing. 3-6 months after initial commit
   - :hourglass: `FieldValueType.registerStringValueType()` => #24
-  - `Kikimr{Schema,Data}CompatibilityChecker` do not take a `SchemaRegistry` and implicitly depend on the default one
+  - `Kikimr{Schema,Data}CompatibilityChecker` (and, way more importantly, **InMemoryTable and YdbTable and YqlStatement**) do not take a `SchemaRegistry` and implicitly depend on the default one
   - Move `CommonConverters`+`JsonConverter.{define,disable}JsonConverter` to use `SchemaRegistry`, maybe?
 - Overhaul magic ID field naming logic, and custom naming logic in general: `NamingStrategy` currently has a `void` which calls deprecated `JavaField.setName()` method to define column names. Maybe rewrite it to use builders or something like that :-). 3-6 months after initial commit
 - Fix data migration problem: older client reads newer version of the entity, changes it and saves it; but columns unknown to the older client are not set to `NULL` and remain as-is, potentially violating data invariants in the newer clients. Try to use `REPLACE` for this. 6-8 months after initial commit
