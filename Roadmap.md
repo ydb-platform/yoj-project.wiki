@@ -1,10 +1,10 @@
 # SHOULD: Short-to-Medium-Term Plans for Expected Functionality
-- :heavy_check_mark: ~~Deploy version `1.0.0` to Maven Central using GitHub Actions. 1-2 weeks after initial commit~~ => Done, 28 December 2023
-- :hourglass_flowing_sand: ~~Regularly run `repository-ydb-v2` integration tests using GitHub Actions. 1-2 weeks after initial commit~~ => Done, [#6](https://github.com/ydb-platform/yoj-project/issues/6)
-- :heavy_check_mark: ~~Support Kotlin dataclasses in `StdReflector`. 2-4 weeks after initial commit~~ => Done, [#7](https://github.com/ydb-platform/yoj-project/issues/7)
-- :hourglass_flowing_sand: `JsonConverter` implementations for popular JSON libraries: ~~Jackson~~, Google Gson/Square Moshi. 2-4 weeks after initial commit
+- ~~Deploy version `1.0.0` to Maven Central using GitHub Actions. 1-2 weeks after initial commit~~ => Done, 28 December 2023
+- ~~Regularly run `repository-ydb-v2` integration tests using GitHub Actions. 1-2 weeks after initial commit~~ => Done, [#6](https://github.com/ydb-platform/yoj-project/issues/6)
+- ~~Support Kotlin dataclasses in `StdReflector`. 2-4 weeks after initial commit~~ => Done, [#7](https://github.com/ydb-platform/yoj-project/issues/7)
+- `JsonConverter` implementations for popular JSON libraries: ~~Jackson~~ (in v1.0.1), Google Gson and/or Square Moshi. 2-4 weeks after initial commit
 - Add JavaDoc to all public classes
-- ~~Document unstable APIs with Guava's `@Beta` annotation or something similar. => `@ExperimentalApi` for experimental APIs, `@InternalApi` for implementation details not meant to be used by end-users
+- ~~Document unstable APIs with Guava's `@Beta` annotation or something similar.~~ => `@ExperimentalApi` for experimental APIs, `@InternalApi` for implementation details not meant to be used by end-users
 - Add an explicit versioning policy (recent SemVer?) + Document the first library version it applies to. 1-2 months after initial commit
 - :hourglass_flowing_sand: ~~Change outdated and/or deprecated data binding defaults, while supporting older defaults for backwards compatibility.~~ => Opt-in since summer 2024, [#20](https://github.com/ydb-platform/yoj-project/issues/20). Will become opt-out in YOJ 3.0.0
 - :hourglass_flowing_sand: Stricter `ReflectType` for POJOs. Remove deprecated logic for all-args constructor detection which relies on e.g. `Class.getDeclaredFields()` being in a predictable order => [#19](https://github.com/ydb-platform/yoj-project/issues/19)
