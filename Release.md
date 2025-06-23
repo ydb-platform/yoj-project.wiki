@@ -20,10 +20,9 @@
 
     Wait for "Release YOJ" GitHub action to finish successfully (this takes several **minutes**).
 
-    The new version will be published to [Sonatype Staging](https://s01.oss.sonatype.org/#welcome), which is accessible to @nvamelichev and @alex268.
-4. To deploy the new release to Maven Central and add it to the list of YOJ releases, ping @nvamelichev or @alex268.
-5. Check Maven Central (e.g. https://central.sonatype.com/artifact/tech.ydb.yoj/yoj-repository-ydb-v2/versions) for the new version to appear. This takes several **hours**.
-6. Run the *Prepare Snapshot* script to prepare for development of the next version:
+    The new version will be published to Maven Central **automatically**.
+5. Check Maven Central (e.g. https://central.sonatype.com/artifact/tech.ydb.yoj/yoj-repository-ydb-v2/versions) in 30m-1h for the new version to appear.
+6. In the meanwhile, you should run the *Prepare Snapshot* script to prepare for development of the next version:
     ```bash
     cd <project directory>
     YOJ_VERSION=<release version with last component incremented by 1>-SNAPSHOT ./prepare-release.sh
