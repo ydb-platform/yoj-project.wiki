@@ -7,7 +7,7 @@
 - ~~Document unstable APIs with Guava's `@Beta` annotation or something similar.~~ => `@ExperimentalApi` for experimental APIs, `@InternalApi` for implementation details not meant to be used by end-users
 - Add an explicit versioning policy (recent SemVer?) + Document the first library version it applies to. 1-2 months after initial commit
 - :hourglass_flowing_sand: ~~Change outdated and/or deprecated data binding defaults, while supporting older defaults for backwards compatibility.~~ => Opt-in since summer 2024, [#20](https://github.com/ydb-platform/yoj-project/issues/20). Will become opt-out in YOJ 3.0.0
-- :hourglass_flowing_sand: Stricter `ReflectType` for POJOs. Remove deprecated logic for all-args constructor detection which relies on e.g. `Class.getDeclaredFields()` being in a predictable order => [#19](https://github.com/ydb-platform/yoj-project/issues/19)
+- :hourglass_flowing_sand: ~~Stricter `ReflectType` for POJOs. Remove deprecated logic for all-args constructor detection which relies on e.g. `Class.getDeclaredFields()` being in a predictable order~~ => [#19](https://github.com/ydb-platform/yoj-project/issues/19)
 - Use common timestamp and interval (`Instant` and `Duration`) data binding logic in both `YdbRepository` and `InMemoryRepository`. Support qualifiers for these types in `InMemoryRepository`, for more precise tests. 1-2 months after initial commit
 - Support `GROUP BY` in `YqlStatementPart` and `query()` DSL (`TableQueryBuilder`). 1-2 months after initial commit
 - Add row-limit-aware upserts and selects (never causing `ResultTruncatedException`); the row limit must be configurable if YDB [still] has no API to get the actual limit value. 1-2 months after initial commit
@@ -23,7 +23,7 @@
 - Remove unsafe methods from `Table` (blind upserts and deletes), have a separate interface for them to force users to write e.g. `db.myTable().unsafe().blindDelete(...)`. 3-4 months after initial commit
 - Deprecate `Changeset` for removal, or, alternatively, move it to `unsafe().blindSetField()`. 3-4 months after initial commit
 - Deprecate and remove `static` configuration. Move such configuration to type and field annotations, or `SchemaRegistry` if that is not possible. This will allow to have multiple differently configured ORM instances inside a single JVM, for much easier component and integration testing. 3-6 months after initial commit
-  - :hourglass: `FieldValueType.registerStringValueType()` => #24
+  - ~~`FieldValueType.registerStringValueType()`~~ => [#24](https://github.com/ydb-platform/yoj-project/issues/24)
   - `Ydb{Schema,Data}CompatibilityChecker` (and, way more importantly, **InMemoryTable and YdbTable and YqlStatement**) do not take a `SchemaRegistry` and implicitly depend on the default one
   - Move `CommonConverters`+`JsonConverter.{define,disable}JsonConverter` to use `SchemaRegistry`, maybe?
 - Overhaul magic ID field naming logic, and custom naming logic in general: `NamingStrategy` currently has a `void` which calls deprecated `JavaField.setName()` method to define column names. Maybe rewrite it to use builders or something like that :-). 3-6 months after initial commit
